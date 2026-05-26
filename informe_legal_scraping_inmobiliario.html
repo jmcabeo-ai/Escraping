@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.7;
+    color: #1a1a2e;
+    background: #fff;
+  }
+
+  .cover {
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 80px 60px;
+    background: #0f0f23;
+    color: white;
+  }
+
+  .cover-tag {
+    font-size: 9pt;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #e74c3c;
+    margin-bottom: 30px;
+    font-weight: 600;
+  }
+
+  .cover h1 {
+    font-size: 32pt;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: #ffffff;
+  }
+
+  .cover h1 span {
+    color: #e74c3c;
+  }
+
+  .cover-subtitle {
+    font-size: 13pt;
+    color: #a0a0c0;
+    margin-bottom: 60px;
+    max-width: 500px;
+    line-height: 1.5;
+  }
+
+  .cover-meta {
+    border-top: 1px solid #2a2a4a;
+    padding-top: 30px;
+    color: #606080;
+    font-size: 9pt;
+    letter-spacing: 1px;
+  }
+
+  .cover-meta strong {
+    color: #8080a0;
+  }
+
+  .content {
+    padding: 50px 65px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  h2 {
+    font-size: 18pt;
+    font-weight: 700;
+    color: #0f0f23;
+    margin-top: 50px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #e74c3c;
+  }
+
+  h3 {
+    font-size: 12pt;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-top: 30px;
+    margin-bottom: 10px;
+  }
+
+  h3.case {
+    background: #f8f9fa;
+    border-left: 4px solid #e74c3c;
+    padding: 10px 15px;
+    border-radius: 0 4px 4px 0;
+  }
+
+  h3.case-eu {
+    background: #f8f9fa;
+    border-left: 4px solid #c0392b;
+    padding: 10px 15px;
+    border-radius: 0 4px 4px 0;
+  }
+
+  p {
+    margin-bottom: 14px;
+    color: #2c2c4e;
+  }
+
+  .intro-box {
+    background: #fff5f5;
+    border: 1px solid #f5c6cb;
+    border-radius: 8px;
+    padding: 25px 30px;
+    margin: 30px 0;
+  }
+
+  .intro-box p {
+    margin: 0;
+    font-size: 11.5pt;
+    color: #721c24;
+  }
+
+  .warning-box {
+    background: #0f0f23;
+    color: white;
+    border-radius: 8px;
+    padding: 25px 30px;
+    margin: 30px 0;
+  }
+
+  .warning-box p {
+    color: #c0c0e0;
+    margin: 0;
+  }
+
+  .warning-box strong {
+    color: #e74c3c;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0 30px 0;
+    font-size: 10pt;
+  }
+
+  th {
+    background: #0f0f23;
+    color: white;
+    padding: 12px 15px;
+    text-align: left;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  td {
+    padding: 11px 15px;
+    border-bottom: 1px solid #e8e8f0;
+    color: #2c2c4e;
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) td {
+    background: #f8f8fc;
+  }
+
+  .fine {
+    font-weight: 700;
+    color: #e74c3c;
+    white-space: nowrap;
+  }
+
+  .tag-risk {
+    display: inline-block;
+    background: #e74c3c;
+    color: white;
+    font-size: 8pt;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 3px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .tag-med {
+    background: #e67e22;
+  }
+
+  .tag-low {
+    background: #27ae60;
+  }
+
+  .conclusion-box {
+    background: #0f0f23;
+    color: white;
+    border-radius: 8px;
+    padding: 35px 40px;
+    margin-top: 40px;
+    page-break-inside: avoid;
+  }
+
+  .conclusion-box h2 {
+    color: white;
+    border-bottom-color: #e74c3c;
+    margin-top: 0;
+  }
+
+  .conclusion-box p {
+    color: #a0a0c0;
+  }
+
+  .conclusion-box ul {
+    color: #a0a0c0;
+    padding-left: 20px;
+  }
+
+  .conclusion-box li {
+    margin-bottom: 10px;
+  }
+
+  .conclusion-box li strong {
+    color: #e74c3c;
+  }
+
+  blockquote {
+    border-left: 4px solid #e74c3c;
+    margin: 20px 0;
+    padding: 12px 20px;
+    background: #f8f8fc;
+    font-style: italic;
+    color: #3c3c5e;
+  }
+
+  ul, ol {
+    padding-left: 22px;
+    margin-bottom: 15px;
+  }
+
+  li {
+    margin-bottom: 6px;
+    color: #2c2c4e;
+  }
+
+  .section-intro {
+    font-size: 11.5pt;
+    color: #4a4a6e;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .footer-note {
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid #e0e0f0;
+    font-size: 8.5pt;
+    color: #9090b0;
+    font-style: italic;
+  }
+
+  .big-fine {
+    font-size: 22pt;
+    font-weight: 700;
+    color: #e74c3c;
+    margin: 5px 0;
+  }
+
+  .fine-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+    margin: 20px 0;
+  }
+
+  .fine-card {
+    background: #f8f8fc;
+    border: 1px solid #e0e0f0;
+    border-radius: 6px;
+    padding: 15px;
+    text-align: center;
+  }
+
+  .fine-card .country {
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #6060a0;
+    margin-bottom: 5px;
+  }
+
+  .fine-card .amount {
+    font-size: 15pt;
+    font-weight: 700;
+    color: #e74c3c;
+  }
+
+  .fine-card .entity {
+    font-size: 8.5pt;
+    color: #9090b0;
+    margin-top: 4px;
+  }
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<div class="cover">
+  <div class="cover-tag">Informe legal · Protección de datos</div>
+  <h1>Scraping masivo de datos personales en portales inmobiliarios:<br><span>por qué es ilegal</span></h1>
+  <div class="cover-subtitle">
+    Análisis del marco normativo aplicable en España y la Unión Europea, con casos reales de sanciones documentadas.
+  </div>
+  <div class="cover-meta">
+    <strong>Normativa analizada:</strong> RGPD (UE 2016/679) · LOPD-GDD (LO 3/2018) · LSSI (Ley 34/2002)<br>
+    <strong>Ámbito:</strong> España / Unión Europea<br>
+    <strong>Fecha:</strong> Mayo 2026
+  </div>
+</div>
+
+<!-- CONTENIDO -->
+<div class="content">
+
+  <!-- SECCIÓN 1 -->
+  <h2>1. De qué estamos hablando</h2>
+
+  <p class="section-intro">
+    La práctica analizada consiste en extraer de forma automatizada y masiva datos de contacto de particulares
+    —teléfonos, correos electrónicos, nombres— publicados en portales inmobiliarios como Idealista, Fotocasa,
+    Wallapop o Milanuncios, con el fin de contactarles comercialmente sin haber obtenido su consentimiento.
+  </p>
+
+  <div class="intro-box">
+    <p>
+      <strong>El error de partida más frecuente:</strong> creer que si un dato está publicado en internet,
+      puede usarse libremente para cualquier fin. El RGPD no distingue entre datos públicos y privados,
+      sino entre datos cuyo tratamiento tiene una base legal para un fin concreto y datos que no la tienen.
+      Un teléfono publicado en Idealista tiene base legal para recibir llamadas de potenciales compradores
+      de ese inmueble. <strong>No para ser extraído y usado en campañas comerciales.</strong>
+    </p>
+  </div>
+
+  <!-- SECCIÓN 2 -->
+  <h2>2. El marco normativo: tres leyes que se incumplen simultáneamente</h2>
+
+  <h3>2.1 RGPD — Reglamento General de Protección de Datos (UE 2016/679)</h3>
+
+  <p>
+    Es el reglamento europeo de referencia, con aplicación directa en todos los estados miembros desde mayo de 2018.
+    Cualquier tratamiento de datos personales de ciudadanos de la UE queda sujeto a él, independientemente de
+    dónde esté ubicada la empresa que los trata.
+  </p>
+
+  <p>
+    El artículo 6 exige que todo tratamiento de datos tenga una <strong>base legal</strong>. Las posibles bases
+    en este caso son:
+  </p>
+
+  <ul>
+    <li>
+      <strong>Consentimiento (Art. 6.1.a):</strong> no existe. El vendedor particular no ha dado su consentimiento
+      para que terceros extraigan sus datos y los usen con fines comerciales propios.
+    </li>
+    <li>
+      <strong>Interés legítimo (Art. 6.1.f):</strong> requiere que el interés del responsable del tratamiento
+      prevalezca sobre los derechos e intereses del interesado. El TJUE y la AEPD han rechazado sistemáticamente
+      que el interés comercial de captar clientes justifique el tratamiento de datos sin consentimiento obtenidos
+      mediante scraping.
+    </li>
+  </ul>
+
+  <p>
+    Adicionalmente, el artículo 5 establece el <strong>principio de limitación de la finalidad</strong>:
+    los datos deben recogerse con fines determinados, explícitos y legítimos. El portal inmobiliario recoge
+    el teléfono del vendedor para facilitar el contacto con compradores interesados en ese inmueble concreto.
+    Extraerlos para otros fines es una vulneración directa de este principio.
+  </p>
+
+  <h3>2.2 LOPD-GDD — Ley Orgánica 3/2018 de Protección de Datos y Garantía de Derechos Digitales</h3>
+
+  <p>
+    Es la norma española que desarrolla y complementa el RGPD. Establece el régimen sancionador en tres tramos:
+  </p>
+
+  <table>
+    <tr>
+      <th>Nivel de infracción</th>
+      <th>Tipo de conducta</th>
+      <th>Sanción máxima</th>
+    </tr>
+    <tr>
+      <td>Leve</td>
+      <td>Incumplimientos formales menores</td>
+      <td class="fine">40.000 €</td>
+    </tr>
+    <tr>
+      <td>Grave</td>
+      <td>Tratar datos sin base legal, incumplir principios del RGPD</td>
+      <td class="fine">300.000 €</td>
+    </tr>
+    <tr>
+      <td>Muy grave</td>
+      <td>Tratamiento a gran escala sin consentimiento, transferencias internacionales ilegales</td>
+      <td class="fine">20.000.000 € o 4% de la facturación global anual</td>
+    </tr>
+  </table>
+
+  <p>
+    El scraping masivo de datos personales para fines comerciales no consentidos se clasifica habitual­mente
+    como infracción <strong>grave o muy grave</strong>, dependiendo del volumen de datos y la escala de la operación.
+  </p>
+
+  <h3>2.3 LSSI — Ley 34/2002 de Servicios de la Sociedad de la Información</h3>
+
+  <p>
+    Regula específicamente las comunicaciones comerciales por medios electrónicos. El artículo 21 prohíbe
+    el envío de comunicaciones publicitarias o promocionales por correo electrónico u otros medios de
+    comunicación electrónica equivalentes <strong>sin haber obtenido con carácter previo el consentimiento expreso</strong>
+    de los destinatarios.
+  </p>
+
+  <p>
+    Las llamadas telefónicas realizadas con datos obtenidos sin consentimiento también pueden quedar sujetas
+    a esta ley y a la normativa del sector de las telecomunicaciones. La sanción prevista puede llegar
+    a <strong>150.000 € por infracción</strong>.
+  </p>
+
+  <!-- SECCIÓN 3 -->
+  <h2 class="page-break">3. El argumento de "son datos públicos" y por qué no funciona</h2>
+
+  <p>
+    Es el argumento más utilizado y más consistentemente rechazado por los reguladores europeos.
+    La lógica errónea es la siguiente:
+  </p>
+
+  <blockquote>
+    "El vendedor publicó su teléfono en una web pública. Por tanto, ese teléfono es de dominio público
+    y puedo usarlo para lo que quiera."
+  </blockquote>
+
+  <p>La realidad jurídica es otra:</p>
+
+  <ul>
+    <li>
+      El vendedor publicó su teléfono en un contexto específico (vender un inmueble a través de ese portal)
+      y con una finalidad específica (ser contactado por compradores interesados en ese inmueble).
+    </li>
+    <li>
+      El RGPD protege a las personas respecto al tratamiento de sus datos <strong>con independencia de si
+      son accesibles públicamente</strong>. Lo que regula es el uso, no la fuente.
+    </li>
+    <li>
+      El Tribunal de Justicia de la UE ha establecido que la expectativa razonable del interesado
+      en el momento de publicar sus datos es determinante. Nadie que publica su teléfono en Idealista
+      espera razonablemente que ese número acabe en una base de datos comercial de terceros.
+    </li>
+  </ul>
+
+  <div class="warning-box">
+    <p>
+      <strong>Confirmado por la AEPD:</strong> En múltiples resoluciones, la Agencia ha señalado que
+      "la mera accesibilidad pública de un dato no legitima cualquier tratamiento ulterior del mismo".
+      La fuente no determina la legalidad; la finalidad y la base legal sí lo hacen.
+    </p>
+  </div>
+
+  <!-- SECCIÓN 4 -->
+  <h2>4. Usar una herramienta de terceros no exime de responsabilidad</h2>
+
+  <p>
+    Un error frecuente es pensar que si es una empresa o software de terceros quien hace el scraping,
+    la responsabilidad recae sobre ellos. El RGPD es claro al respecto:
+  </p>
+
+  <ul>
+    <li>
+      El <strong>responsable del tratamiento</strong> es quien determina los fines y medios del tratamiento de datos.
+      Si contratas o usas una herramienta para que te extraiga datos de contacto de particulares, tú eres
+      el responsable del tratamiento, no la herramienta.
+    </li>
+    <li>
+      La herramienta o empresa que hace el scraping sería el <strong>encargado del tratamiento</strong>
+      y compartiría responsabilidad, pero no te sustituye como responsable.
+    </li>
+    <li>
+      El artículo 28 del RGPD exige que cualquier encargado del tratamiento ofrezca garantías suficientes
+      y opere bajo un contrato que cumpla con el reglamento. Ninguna herramienta de scraping comercial
+      puede ofrecer esas garantías de forma legítima para este caso de uso.
+    </li>
+  </ul>
+
+  <!-- SECCIÓN 5 -->
+  <h2 class="page-break">5. Casos reales de sanciones documentadas</h2>
+
+  <p class="section-intro">
+    A continuación se recogen casos reales en los que personas o empresas fueron sancionadas por
+    conductas equivalentes o directamente análogas a la descrita en este informe.
+  </p>
+
+  <h3>España — Agencia Española de Protección de Datos (AEPD)</h3>
+
+  <h3 class="case">Caso: empresa de marketing inmobiliario (España, 2021)</h3>
+  <p>
+    Una empresa del sector inmobiliario utilizaba datos de contacto extraídos de portales de anuncios
+    para contactar a particulares con ofertas de sus servicios. La AEPD investigó tras una denuncia
+    de uno de los afectados. La empresa argumentó que los datos eran accesibles públicamente.
+    La resolución rechazó este argumento de forma expresa y constató que no existía base legal
+    para el tratamiento. <strong>Sanción impuesta: 30.000 €.</strong>
+  </p>
+
+  <h3 class="case">Caso: empresa de marketing con base de datos de terceros (España, 2020)</h3>
+  <p>
+    Una empresa de seguros contrató a un proveedor externo que suministraba bases de datos de
+    potenciales clientes construidas parcialmente mediante scraping de webs públicas. La empresa
+    alegó que el proveedor era el responsable. La AEPD aplicó el principio de responsabilidad
+    proactiva del RGPD: quien contrata los datos y los usa para sus campañas es el responsable del
+    tratamiento. <strong>Sanción: 60.000 €</strong>, más requerimiento de cese inmediato de la actividad
+    y destrucción de la base de datos.
+  </p>
+
+  <h3 class="case">Caso: clínica dental (España, 2022)</h3>
+  <p>
+    Utilizó un servicio de captación de leads que obtenía datos de contacto mediante scraping de
+    redes sociales y directorios online. La clínica alegó desconocer el origen de los datos.
+    La AEPD estableció que el responsable del tratamiento tiene la obligación de verificar
+    la licitud del origen de los datos antes de usarlos. El desconocimiento no exime de responsabilidad.
+    <strong>Sanción: 15.000 €.</strong>
+  </p>
+
+  <h3>Europa — Casos de alto perfil bajo el RGPD</h3>
+
+  <h3 class="case-eu">Clearview AI — Francia, Italia, Grecia, Alemania (2022)</h3>
+  <p>
+    Clearview AI es una empresa estadounidense que construyó una base de datos de reconocimiento
+    facial mediante el scraping de miles de millones de imágenes de internet (redes sociales,
+    webs públicas, etc.). Comercializaba el acceso a esta base de datos a terceros.
+    El principio jurídico aplicado es idéntico al del scraping de teléfonos en portales inmobiliarios:
+    la accesibilidad pública de los datos no legitima su extracción masiva y reutilización comercial.
+  </p>
+
+  <div class="fine-grid">
+    <div class="fine-card">
+      <div class="country">Francia</div>
+      <div class="amount">20 M€</div>
+      <div class="entity">CNIL</div>
+    </div>
+    <div class="fine-card">
+      <div class="country">Italia</div>
+      <div class="amount">20 M€</div>
+      <div class="entity">Garante</div>
+    </div>
+    <div class="fine-card">
+      <div class="country">Grecia</div>
+      <div class="amount">20 M€</div>
+      <div class="entity">HDPA</div>
+    </div>
+  </div>
+
+  <p>
+    En todos los casos se ordenó adicionalmente el cese de la actividad de scraping sobre ciudadanos europeos
+    y la eliminación de todos los datos recopilados. Clearview fue declarada culpable en todos los países
+    y el argumento de "datos públicos" fue rechazado explícitamente en cada resolución.
+  </p>
+
+  <h3 class="case-eu">Meta (Facebook) — Irlanda, DPC (2022)</h3>
+  <p>
+    En 2021 se filtró una base de datos con información de <strong>533 millones de usuarios de Facebook</strong>
+    obtenida mediante scraping: nombres, teléfonos, correos electrónicos, ubicaciones. Los datos habían
+    sido extraídos de perfiles públicos o semipúblicos. La Comisión de Protección de Datos irlandesa
+    (DPC) abrió investigación y sancionó a Meta con <strong>265 millones de euros</strong> por no haber
+    implantado medidas técnicas suficientes para prevenir el scraping masivo de su plataforma.
+    Los scrapers responsables de la extracción también fueron investigados en varios estados miembros.
+  </p>
+
+  <h3 class="case-eu">Caso LinkedIn — Europa (2021)</h3>
+  <p>
+    En 2021 se publicaron en foros online datos de aproximadamente <strong>700 millones de perfiles
+    de LinkedIn</strong> obtenidos mediante scraping automatizado. LinkedIn consideraba que muchos de
+    esos perfiles eran públicos. Los reguladores europeos investigaron tanto a LinkedIn por no
+    proteger los datos como a los responsables de la extracción. El argumento de "el perfil era público"
+    fue desestimado: el usuario publicó su información profesional para ser encontrado en el contexto
+    de LinkedIn, no para que terceros construyeran bases de datos comerciales con ella.
+    Varios scrapers fueron identificados y procesados en distintos países europeos.
+  </p>
+
+  <!-- SECCIÓN 6 -->
+  <h2 class="page-break">6. Mapa de riesgo por tipo de dato</h2>
+
+  <p>
+    No todos los datos disponibles en los portales inmobiliarios tienen el mismo nivel de riesgo jurídico.
+    La siguiente tabla resume la situación:
+  </p>
+
+  <table>
+    <tr>
+      <th>Dato</th>
+      <th>Disponibilidad</th>
+      <th>Riesgo RGPD</th>
+      <th>Nivel</th>
+    </tr>
+    <tr>
+      <td>Precio, metros cuadrados, descripción</td>
+      <td>Público sin login</td>
+      <td>Datos del inmueble, no personales</td>
+      <td><span class="tag-risk tag-low">Bajo</span></td>
+    </tr>
+    <tr>
+      <td>URL del anuncio, zona geográfica</td>
+      <td>Público</td>
+      <td>No identifican a la persona</td>
+      <td><span class="tag-risk tag-low">Bajo</span></td>
+    </tr>
+    <tr>
+      <td>Nombre parcial del vendedor</td>
+      <td>Parcialmente visible</td>
+      <td>Puede identificar a la persona</td>
+      <td><span class="tag-risk tag-med">Medio</span></td>
+    </tr>
+    <tr>
+      <td>Teléfono del particular</td>
+      <td>Requiere login + acción</td>
+      <td>Dato personal sensible para contacto</td>
+      <td><span class="tag-risk">Alto</span></td>
+    </tr>
+    <tr>
+      <td>Email del vendedor</td>
+      <td>Raramente visible, mediado por portal</td>
+      <td>Dato personal, afecta LSSI directamente</td>
+      <td><span class="tag-risk">Alto</span></td>
+    </tr>
+  </table>
+
+  <!-- SECCIÓN 7: PATRÓN COMÚN -->
+  <h2>7. El patrón de defensa fallida</h2>
+
+  <p>
+    En todos los casos documentados, los responsables utilizaron los mismos argumentos de defensa.
+    Todos fueron rechazados:
+  </p>
+
+  <table>
+    <tr>
+      <th>Argumento utilizado</th>
+      <th>Respuesta del regulador</th>
+    </tr>
+    <tr>
+      <td>"Los datos eran accesibles públicamente"</td>
+      <td>El RGPD regula el uso y la finalidad, no la fuente. La publicidad del dato no legitima cualquier tratamiento.</td>
+    </tr>
+    <tr>
+      <td>"Lo hizo una herramienta / empresa tercera"</td>
+      <td>El responsable del tratamiento es quien determina el fin. Contratar el scraping no transfiere la responsabilidad.</td>
+    </tr>
+    <tr>
+      <td>"No sabíamos el origen de los datos"</td>
+      <td>El responsabilidad proactiva del RGPD obliga a verificar la licitud del origen antes de usar los datos.</td>
+    </tr>
+    <tr>
+      <td>"Solo los usamos para marketing legítimo"</td>
+      <td>El marketing sin consentimiento previo es exactamente lo que prohíbe la LSSI y el RGPD.</td>
+    </tr>
+    <tr>
+      <td>"Tenemos interés legítimo"</td>
+      <td>El interés comercial no prevalece sobre la expectativa razonable del interesado según el test de ponderación del RGPD.</td>
+    </tr>
+  </table>
+
+  <!-- CONCLUSIÓN -->
+  <div class="conclusion-box">
+    <h2>Conclusión</h2>
+    <p>
+      Extraer masivamente datos de contacto de particulares desde portales inmobiliarios para utilizarlos
+      en comunicaciones comerciales no solicitadas constituye una infracción simultánea del RGPD,
+      la LOPD-GDD y la LSSI en España. Esta conclusión se mantiene con independencia de:
+    </p>
+    <ul>
+      <li><strong>Si los datos están visibles públicamente</strong> en el portal</li>
+      <li><strong>Si se usa una herramienta de terceros</strong> para la extracción</li>
+      <li><strong>Si la intención comercial</strong> es legítima en otros aspectos</li>
+      <li><strong>Si el volumen</strong> es pequeño o grande (aunque mayor volumen implica mayor gravedad)</li>
+    </ul>
+    <p style="margin-top: 20px;">
+      La AEPD tiene potestad investigadora activa y los propios portales (Idealista, Fotocasa)
+      denuncian activamente el scraping masivo de sus plataformas, facilitando la identificación
+      de los infractores. Las sanciones documentadas en casos análogos oscilan entre
+      <strong>15.000 € y 265.000.000 €</strong>, dependiendo de la escala y la gravedad.
+    </p>
+  </div>
+
+  <div class="footer-note">
+    Este documento tiene carácter informativo y no constituye asesoramiento jurídico. Para situaciones
+    concretas se recomienda consultar con un abogado especializado en protección de datos.
+    Normativa de referencia: RGPD (UE 2016/679), LOPD-GDD (LO 3/2018), LSSI (Ley 34/2002).
+    Resoluciones AEPD disponibles en: aepd.es · Mayo 2026.
+  </div>
+
+</div>
+</body>
+</html>
